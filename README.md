@@ -26,16 +26,54 @@ The Methods say "This cross-sectional study was conducted between April 2023 and
 ## Finding
 
 ```python
-np.random.seed(42)
-age   = [np.random.normal(45.6, 10.3, 88), np.random.normal(43.9, 9.8, 88)]        # CLBP, controls
-sex   = [np.random.choice(["Male", "Female"], 88, p=[46/88, 42/88]),                 # CLBP
-         np.random.choice(["Male", "Female"], 88, p=[48/88, 40/88])]                 # controls
-bmi   = [np.random.normal(27.2, 3.8, 88), np.random.normal(25.8, 3.1, 88)]
-dur, vas, odi = (np.random.normal(7.5, 4.3, 88), np.random.normal(6.3, 1.4, 88),
-                 np.random.normal(34.5, 15.2, 88))                                   # CLBP only
-# then Physical Activity Level, Smoking Status, Work Status: np.random.choice(..., 88, p=...)
-# per group, in that order (full list with all probabilities in replay.py)
-# every continuous value is printed rounded to 2 decimals
+import numpy as np
+
+np.random.seed(42)                      # one seed; every column below draws from this one stream
+n = 88                                  # participants per group (CLBP first, then Asymptomatic)
+
+# Age (published column "Age"): mean +- SD from Table 1
+age_clbp = np.random.normal(45.6, 10.3, n)
+age_ctrl = np.random.normal(43.9, 9.8, n)
+
+# Sex: Male, Female; probabilities are Table 1 counts out of 88
+sex_clbp = np.random.choice(["Male", "Female"], n, p=[46/88, 42/88])
+sex_ctrl = np.random.choice(["Male", "Female"], n, p=[48/88, 40/88])
+
+# BMI
+bmi_clbp = np.random.normal(27.2, 3.8, n)
+bmi_ctrl = np.random.normal(25.8, 3.1, n)
+
+# CLBP-only columns: Duration of CLBP (years), Pain Severity (VAS), ODI Score
+duration = np.random.normal(7.5, 4.3, n)
+vas = np.random.normal(6.3, 1.4, n)
+odi = np.random.normal(34.5, 15.2, n)
+
+# Physical Activity Level: Low, Moderate, High
+act_options = ["Low", "Moderate", "High"]
+act_clbp = np.random.choice(act_options, n, p=[35/88, 45/88, 8/88])
+act_ctrl = np.random.choice(act_options, n, p=[28/88, 50/88, 10/88])
+
+# Smoking Status: Smoker, Non-smoker
+smoke_clbp = np.random.choice(["Smoker", "Non-smoker"], n, p=[20/88, 68/88])
+smoke_ctrl = np.random.choice(["Smoker", "Non-smoker"], n, p=[15/88, 73/88])
+
+# Work Status: Employed, Unemployed
+work_clbp = np.random.choice(["Employed", "Unemployed"], n, p=[50/88, 38/88])
+work_ctrl = np.random.choice(["Employed", "Unemployed"], n, p=[55/88, 33/88])
+
+# every continuous value is published rounded to 2 decimals
+age_clbp, age_ctrl = age_clbp.round(2), age_ctrl.round(2)
+bmi_clbp, bmi_ctrl = bmi_clbp.round(2), bmi_ctrl.round(2)
+duration, vas, odi = duration.round(2), vas.round(2), odi.round(2)
+
+# the generated columns, CLBP participants first (spreadsheet rows 2-89)
+for i in range(n):
+    print("CLBP", age_clbp[i], sex_clbp[i], bmi_clbp[i], duration[i], vas[i], odi[i],
+          act_clbp[i], smoke_clbp[i], work_clbp[i])
+# then the controls (spreadsheet rows 90-177): the CLBP-only columns are empty
+for i in range(n):
+    print("Asymptomatic", age_ctrl[i], sex_ctrl[i], bmi_ctrl[i],
+          act_ctrl[i], smoke_ctrl[i], work_ctrl[i])
 ```
 
 - **Continuous columns: 616 of 616 cells** match at 2 decimals. Every (mean, SD) pair is the one printed in Table 1, for example age 45.60 ± 10.30 (CLBP) and 43.90 ± 9.80 (controls).
