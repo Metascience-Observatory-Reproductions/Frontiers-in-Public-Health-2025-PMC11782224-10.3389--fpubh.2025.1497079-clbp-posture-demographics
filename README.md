@@ -13,6 +13,10 @@ Alshahrani A., Reddy R. S., Ravi S. K. "Chronic low back pain and postural insta
 [doi:10.3389/fpubh.2025.1497079](https://doi.org/10.3389/fpubh.2025.1497079) ·
 [Europe PMC](https://europepmc.org/article/PMC/PMC11782224).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The Data availability statement says "The datasets presented in this study can be found in online repositories." and points to the Supplementary material, whose only file is `Table_1.xlsx`. It has one row per participant (88 "CLBP" rows, then 88 "Asymptomatic" rows) and the columns Group, Age, Sex, BMI, Duration of CLBP (years), Pain Severity (VAS), ODI Score, Physical Activity Level, Smoking Status and Work Status. `table_1.csv` is a transcription with the paper's column names; the CLBP-only columns are empty for controls.
@@ -169,7 +173,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding statement). "The author(s) declare that financial support was received for the research, authorship, and/or publication of this article. This study was supported by Deanship of Scientific Research, King Khalid University: Grant number: RGP.2/471/45."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
